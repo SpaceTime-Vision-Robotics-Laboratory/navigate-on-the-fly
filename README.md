@@ -11,8 +11,7 @@ This repository contains the source code and assets for the official project web
 
 ## Paper Summary
 
-<!-- TODO: The paper is under double-blind review. Add the author list when it is public. -->
-**Authors:** Anonymous (under review)
+**Authors:** Mihai Cristian Pîrvu, Sebastian Mocanu, Marius Leordeanu
 
 **Abstract:**
 
@@ -69,10 +68,10 @@ which handles image compression and CSS/JS minification.
 ## Citation
 <!-- TODO: Update with full publication details when the paper is public -->
 ```bibtex
-@misc{navigateonthefly2026,
-    title  = {Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map},
-    author = {Anonymous},
-    note   = {Under review},
-    year   = {2026}
+@article{pirvu2026navigateonthefly,
+    title   = {Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map},
+    author  = {Pîrvu, Mihai Cristian and Mocanu, Sebastian and Leordeanu, Marius},
+    journal = {arXiv preprint},
+    year    = {2026}
 }
 ```
