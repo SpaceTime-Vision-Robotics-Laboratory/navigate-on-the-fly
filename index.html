@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <meta name="language" content="en"/>
+    
+    <title>Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map</title>
+
+    <meta name="description" content="Low-cost, graph-based, vision-only UAV navigation in complex real-world scenes from a single monocular video, with no GPS, no map and no 3D reconstruction."/>
+    <meta name="keywords" content="Visual Navigation, Graph-Based Navigation, Image-Based Visual Servoing, IBVS, Monocular Depth, UAVs, Autonomous Drones, GPS-Free Navigation, Topological Map, Keypoint Matching, Shortest Path, Structure from Motion, SLAM"/>
+    <link rel="canonical" href="https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/">
+
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map"/>
+    <meta property="og:site_name" content="Navigate on the Fly"/>
+    <meta property="og:description" content="Low-cost, graph-based, vision-only UAV navigation in complex real-world scenes from a single monocular video, without GPS or maps."/>
+    <meta property="og:url" content="https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/"/>
+    <meta property="og:image" content="https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/assets/navigate-on-the-fly-socials.png"/>
+    <meta property="og:image:secure_url" content="https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/assets/navigate-on-the-fly-socials.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content="Presentation Website for Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map"/>
+    <meta property="og:locale" content="en_US"/>
+
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map" />
+    <meta name="twitter:description" content="Low-cost, graph-based, vision-only UAV navigation in complex real-world scenes from a single monocular video, without GPS or maps."/>
+    <meta name="twitter:image" content="https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/assets/navigate-on-the-fly-socials.png"/>
+    <meta name="twitter:image:alt" content="Presentation Website for Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map"/>
+
+    <meta name="citation_title" content="Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map"/>
+    <meta name="citation_author" content="Mihai Cristian Pîrvu"/>
+    <meta name="citation_author" content="Sebastian Mocanu"/>
+    <meta name="citation_author" content="Marius Leordeanu"/>
+    <meta name="citation_publication_date" content="2026"/>
+    <!-- TODO: Change after publish -->
+    <!-- <meta name="citation_conference_title" content=""/> -->
+    <!-- <meta name="citation_firstpage" content=""/> -->
+    <!-- <meta name="citation_lastpage" content=""/> -->
+    <!-- <meta name="citation_pdf_url" content="" /> -->
+
+    <meta name="DC.creator" content="Mihai Cristian Pîrvu"/>
+    <meta name="DC.creator" content="Sebastian Mocanu"/>
+    <meta name="DC.creator" content="Marius Leordeanu"/>
+    <meta name="DC.subject" content="Visual Navigation, Graph-Based Navigation, Image-Based Visual Servoing, IBVS, Monocular Depth, UAVs, Autonomous Drones, GPS-Free Navigation, Topological Map, Keypoint Matching, Shortest Path, Structure from Motion, SLAM"/>
+    <meta name="DC.description" content="Presentation Website for Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map" />
+    <meta name="DC.type" content="Text"/>
+    <meta name="DC.format" content="text/html"/>
+    <meta name="DC.language" content="en"/>
+
+    <link rel="preconnect" href="https://www.googletagmanager.com"/>
+
+    <link rel="stylesheet" href="style.css"/>
+
+    <!-- TODO: update this after the paper is public / published in proceedings -->
+    <!-- <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Mihai Cristian Pîrvu",
+          "affiliation": "National University of Science and Technology POLITEHNICA Bucharest"
+        },
+        {
+          "@type": "Person",
+          "name": "Sebastian Mocanu",
+          "affiliation": "National University of Science and Technology POLITEHNICA Bucharest"
+        },
+        {
+          "@type": "Person",
+          "name": "Marius Leordeanu",
+          "affiliation": "National University of Science and Technology POLITEHNICA Bucharest"
+        }
+      ],
+      "datePublished": "",
+      "description": "A low-cost, vision-only navigation method: a graph of views built from a monocular video, with IBVS edges from keypoint matches and monocular depth.",
+      "keywords": ["Visual Navigation", "Graph of Views", "Monocular Video", "UAVs", "IBVS", "Monocular Depth", "GPS-Denied Navigation", "Map-Free Navigation"],
+      "isPartOf": {
+        "@type": "PublicationEvent",
+        "name": ""
+      },
+      "url": "https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/",
+      "mainEntityOfPage": "https://spacetime-vision-robotics-laboratory.github.io/navigate-on-the-fly/"
+    }
+    </script> -->
+  </head>
+  <body>
+    <header class="title">
+      <h1>Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map</h1>
+      <!-- TODO: Update after accept -->
+      <div class="conference">Under review 2026</div>
+    </header>
+
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
+
+    <!-- TODO: Confirm the author list and order. Add Google Scholar and ORCID links for Mihai Cristian Pîrvu. -->
+    <nav class="authors" aria-label="Author links">
+      <span class="author">
+        <a href="https://scholar.google.com/citations?user=mZhi-2cAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="author-link">Mihai Cristian Pîrvu<sup>1</sup></a>
+        <a href="https://orcid.org/0000-0001-9170-6188" target="_blank" rel="noopener noreferrer" class="orcid-link" aria-label="ORCID profile">
+        <svg width="18px" height="18px" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="512" cy="512" r="512" style="fill:#a6ce39"/>
+          <path d="M373.7 709.3h-50.4V358.5h50.4v350.8zm74-350.8h136.2c129.7 0 186.7 92.7 186.7 175.5 0 90.1-70.4 175.5-186 175.5H447.7v-351zm50.4 305.6h80.2c114.3 0 140.5-86.8 140.5-130 0-70.4-44.9-130-143.1-130h-77.6v260zM381.6 285.5c0 18-14.7 33.1-33.1 33.1-18.3 0-33.1-15.1-33.1-33.1 0-18.3 14.7-33.1 33.1-33.1 18.3 0 33.1 15.1 33.1 33.1z" style="fill:#fff"/>
+        </svg>
+        </a>
+         
+      </span>
+      <span class="author">
+        <a href="https://scholar.google.com/citations?user=osyBED4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="author-link">Sebastian Mocanu<sup>1</sup></a>
+        <a href="https://orcid.org/0009-0007-0313-4724" target="_blank" rel="noopener noreferrer" class="orcid-link" aria-label="ORCID profile">
+        <svg width="18px" height="18px" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="512" cy="512" r="512" style="fill:#a6ce39"/>
+          <path d="M373.7 709.3h-50.4V358.5h50.4v350.8zm74-350.8h136.2c129.7 0 186.7 92.7 186.7 175.5 0 90.1-70.4 175.5-186 175.5H447.7v-351zm50.4 305.6h80.2c114.3 0 140.5-86.8 140.5-130 0-70.4-44.9-130-143.1-130h-77.6v260zM381.6 285.5c0 18-14.7 33.1-33.1 33.1-18.3 0-33.1-15.1-33.1-33.1 0-18.3 14.7-33.1 33.1-33.1 18.3 0 33.1 15.1 33.1 33.1z" style="fill:#fff"/>
+        </svg>  
+        </a>
+      </span>
+      <span class="author">
+        <a href="https://scholar.google.com/citations?user=se9kni0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="author-link">Marius Leordeanu<sup>1,2,3</sup></a>
+        <a href="https://orcid.org/0000-0001-8479-8758" target="_blank" rel="noopener noreferrer" class="orcid-link" aria-label="ORCID profile">
+        <svg width="18px" height="18px" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="512" cy="512" r="512" style="fill:#a6ce39"/>
+          <path d="M373.7 709.3h-50.4V358.5h50.4v350.8zm74-350.8h136.2c129.7 0 186.7 92.7 186.7 175.5 0 90.1-70.4 175.5-186 175.5H447.7v-351zm50.4 305.6h80.2c114.3 0 140.5-86.8 140.5-130 0-70.4-44.9-130-143.1-130h-77.6v260zM381.6 285.5c0 18-14.7 33.1-33.1 33.1-18.3 0-33.1-15.1-33.1-33.1 0-18.3 14.7-33.1 33.1-33.1 18.3 0 33.1 15.1 33.1 33.1z" style="fill:#fff"/>
+        </svg>  
+        </a>
+      </span>
+    </nav>
+
+    <address class="affiliations">
+      <sup>1</sup>National University of Science and Technology POLITEHNICA Bucharest, Romania<br/>
+      <sup>2</sup>Institute of Mathematics "Simion Stoilow" of the Romanian Academy, Romania<br/>
+      <sup>3</sup>NORCE Norwegian Research Center, Norway
+    </address>
+
+    <!-- TODO: Update links when published. -->
+    <nav class="links" aria-label="Resource links">
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="disabled">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        Paper (Soon)
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="disabled">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        arXiv (Soon)
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="disabled">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        Code (Soon)
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="disabled">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+        Data (Soon)
+      </a>
+      <!-- TODO: poster if we get to make one -->
+      <!-- <a href="#" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v14H2z"></path><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+        Poster (Soon)
+      </a> -->
+    </nav>
+
+    <main id="main-content">
+      <section class="section" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Overview Video</h2>
+        <div class="video-container">
+          <div class="video-wrapper">
+            <video
+              src="assets/Navigate-on-the-Fly-Supplementary-Video.mp4"
+              poster="assets/Navigate-on-the-Fly-Supplementary-Video-Poster.jpg"
+              controls playsinline preload="metadata"
+              aria-label="Narrated overview of Navigate on the Fly: the graph of views, example trajectories and the comparison with 3D reconstruction methods">
+            </video>
+          </div>
+          <p>Narrated five-minute overview presenting how the graph of views is built, hop-by-hop trajectories on two scenes, and the comparison with SfM and SLAM reconstructions.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="motivation-heading">
+        <h2 id="motivation-heading">Motivation and Contribution</h2>
+        <div class="abstract">
+          <p><strong>Challenge: </strong>Navigating complex environments with monocular vision alone matters wherever GPS cannot be relied in places such as mountains, forests, caves, underwater. The usual answer is to reconstruct a global 3D model of the scene and plan inside it, but that model is expensive to build (e.g., bundle adjustment is cubic in the number of frames), heavy to store, and prone to artifacts that make the resulting plans unreliable. Dense SLAM runs out of GPU memory on longer flights.</p>
+          <p><strong>Our Solution: </strong>We replace the global model with a <strong>graph of views</strong> built only from the frames of a recorded video. Nodes are keyframes, one every N seconds (e.g., 1). Edges store the relative 3D motion (i.e., rotation and translation) between two views, estimated by a fast neuro-analytical step based on <strong>image-based visual servoing (IBVS)</strong> that combines keypoint matching with zero-shot monocular depth. Navigating between any two views is then a <strong>shortest path</strong> over precomputed edge motions, and a view the graph has never seen is registered on the fly. On four real drone flights, IBVS edges give paths <strong>4-9% shorter</strong> than point-cloud alignment and <strong>11-38% shorter</strong> than an appearance-only epipolar graph. Against planners running on a GLOMAP reconstruction, our paths are longer but succeed <strong>1.6-2.4&times; as often</strong> on three of the four scenes.</p>
+        </div>
+        <div class="key-contributions">
+          <h3>Key Contributions</h3>
+          <ul>
+            <li><strong>A vision-only, low-memory graph: </strong>Built from the frames of a single video, storing only per-frame keypoints and a 6-DoF motion on each edge. Using no GPS or maps.</li>
+            <li><strong>No global 3D model: </strong>We show that an explicit reconstruction of the scene is not required to compute trajectories, which removes its construction cost and its risk of failure in complex scenes.</li>
+            <li><strong>A GPS-based evaluation protocol: </strong>When GPS is available it is used only as a ruler, giving metric errors for every edge of the graph and for every computed trajectory.</li>
+            <li><strong>Two swappable, off-the-shelf modules: </strong>A pre-trained monocular depth model and a keypoint matcher. Once the graph exists, inference is a Dijkstra query, fast enough for real-time use on small UAVs and robots.</li>
+            <li><strong>Validation on real flights: </strong>Four drone flights through labyrinthine outdoor scenes, compared with appearance-only epipolar navigation, SfM-based planning using RRT-Connect and PRM, and dense monocular SLAM.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scenes-heading">
+        <h2 id="scenes-heading">Scenes and Evaluation Protocol</h2>
+
+        <p>
+          We evaluate on <strong>four new drone flights</strong> through complex, labyrinthic outdoor scenes, having two campus scenes and two resort scenes.
+          Each scene is a single monocular video recorded at 29.97 FPS while flying at 2.2 m/s on average.
+          The graph is built from the video alone. <strong>GPS is used only to evaluate the results and neveer as an input.</strong>
+        </p>
+
+        <h3>The Four Scenes</h3>
+        <div class="table-responsive">
+          <table class="inference-table">
+            <caption class="sr-only">The four scenes used in the experiments</caption>
+            <thead>
+              <tr>
+                <th scope="col">Scene</th>
+                <th scope="col">#Frames</th>
+                <th scope="col">Size flown [m&times;m&times;m]</th>
+                <th scope="col">Speed [m/s]</th>
+                <th scope="col">#Nodes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Campus-1</td>
+                <td>15,614</td>
+                <td>72&times;30&times;10</td>
+                <td>1.9</td>
+                <td>832</td>
+              </tr>
+              <tr>
+                <td>Campus-2</td>
+                <td>16,769</td>
+                <td>140&times;79&times;8</td>
+                <td>2.9</td>
+                <td>944</td>
+              </tr>
+              <tr>
+                <td>Resort-1</td>
+                <td>16,931</td>
+                <td>62&times;44&times;5</td>
+                <td>1.5</td>
+                <td>1,030</td>
+              </tr>
+              <tr>
+                <td>Resort-2</td>
+                <td>12,111</td>
+                <td>152&times;86&times;15</td>
+                <td>2.5</td>
+                <td>461</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 1. The four scenes. Size is the length &times; width of the smallest horizontal rectangle around the GPS track &times; its altitude range. Speed is the length of the GPS track divided by the video duration. Nodes are the frames kept after pruning.</p>
+
+        <h3>Edge-Level Error</h3>
+        <figure class="figure-centered figure-medium">
+          <img src="assets/figures/Edge-Error-Evaluation.jpg" alt="Diagram of the edge-level error: the relative pose of an edge is applied to node i and the landing point is compared with the GPS position of node j" loading="lazy">
+          <figcaption>Edge-level error with GPS as ground truth. The relative pose T<sub>ij</sub> of an edge is applied to node <em>i</em> (green), and the point where it lands (blue) is compared with the GPS position of node <em>j</em>.</figcaption>
+        </figure>
+        <p>
+          Every edge is converted into a relative pose (R, t). The pose of node <em>i</em> is built from its GPS position, projected to a metric frame centred on the scene, and from a rotation derived from its heading.
+          Composing it with the edge gives a predicted position for node <em>j</em>, and the error is its distance in metres to the GPS position of <em>j</em>.
+        </p>
+
+        <h3>Trajectory-Level Metrics</h3>
+        <p>For 10,000 (source, target) pairs per scene we report the <strong>GPS length of the planned path</strong> and its optimality through <strong>Success weighted by Path Length (SPL)</strong>. Per pair, SPL@M is 0 if any edge of the path has an error above M metres, and otherwise the straight-line GPS distance between source and target divided by the GPS length of the path. A score of 1 would mean straight-line paths with every edge inside the error limit.</p>
+      </section>
+
+
+      <section class="section" aria-labelledby="approach-heading">
+        <h2 id="approach-heading">Our Approach</h2>
+
+        <p>
+          We posit that a full 3D reconstruction can be replaced by <strong>pairwise relationships between keyframes</strong>, obtained from visual cues alone.
+          Linked together, these relationships form a graph of views in which an edge means "this view is reachable from that one", and the best route to a destination is the shortest path in the graph.
+          Sequential frames are reachable because the drone flew them. Novel <strong>cross-path edges</strong>, found by image matching, are what create shortcuts.
+        </p>
+
+        <h3>Method Overview</h3>
+        <figure class="figure-centered">
+          <img src="assets/figures/Method-Overview.jpg" alt="Overview of the approach: a drone flight video is turned into a graph of views with cross-path links, on which a trajectory is computed between a source and a target frame; each edge is based on visual matching between two frames" loading="lazy">
+          <figcaption>Overview of the approach. Starting from a plain UAV video, we export a graph where each node is a frame. Edges are decided by image matching and hold relative pose information and IBVS velocities. Trajectories can then be computed between any two nodes, and the source or target may be an external image registered online.</figcaption>
+        </figure>
+
+        <h3>From Video to Trajectory</h3>
+        <div class="info-box">
+          <ol class="pipeline-list">
+            <li><strong>Per-frame modalities: </strong>DPT monocular depth and up to 500 SIFT keypoints are computed for every frame of the video.</li>
+            <li><strong>Sparse graph: </strong>At most <em>k</em> frames are skipped between two nodes (<em>k</em> between 30 and 60, about 1-2 seconds). If a hop <em>t</em> &rarr; <em>t</em>+<em>k</em> lacks enough matches, <em>k</em> is halved until an edge forms, so the flown path always stays connected. <span class="badge">O(n &middot; log k &middot; kp&sup2;)</span></li>
+            <li><strong>Connect: </strong>Every pair of nodes is matched once to find cross-path links. Each edge stores its IBVS velocities, its Umeyama pose and its epipolar score, so the quadratic cost is paid a single time. <span class="badge">O(n&sup2; &middot; kp&sup2;)</span></li>
+            <li><strong>Filter: </strong>Weak edges are dropped using a minimum number of matches and a cap on the depth-based distance. Edges of the flown path are never removed.</li>
+            <li><strong>Inference: </strong>Dijkstra returns the shortest path between any two nodes, weighted by an image-based distance. GPS positions are not used. <span class="badge">O(|E| + n &middot; log n)</span></li>
+            <li><strong>Online registration: </strong>A new view is matched against the nodes of the graph, linked to the ones it matches and routed to the target with the same shortest-path query. <span class="badge">O(n &middot; kp&sup2;)</span></li>
+          </ol>
+        </div>
+
+        <h3>Edge Estimators</h3>
+        <div class="info-box">
+          <ul class="tech-stack-list">
+            <li><strong>IBVS (ours): </strong><span class="badge">Depth + keypoints</span> One image-based visual servoing step on SIFT matches and monocular depth gives the twist V = (v, &omega;), turned into a relative pose with t = v &middot; dt and R = exp(skew(&omega;) &middot; dt). Edge weight: &Vert;v&Vert;.</li>
+            <li><strong>Umeyama: </strong><span class="badge">Point-cloud alignment</span> The matched keypoints are back-projected with depth and aligned in closed form, which yields a relative pose (R, t) directly. Edge weight: &Vert;t&Vert;.</li>
+            <li><strong>Epipolar (Booij et al., 2007): </strong><span class="badge">Appearance only</span> A RANSAC essential-matrix fit counts the inlier matches. It has no notion of 3D space. Edge weight: min(#kps<sub>i</sub>, #kps<sub>j</sub>) / #inliers.</li>
+            <li><strong>RoMa: </strong><span class="badge">Dense neural matcher</span> A DINOv2-based matcher that outputs a relative pose from two RGB images. The most accurate option, but it needs a GPU and is about 10&times; slower per pair.</li>
+          </ul>
+        </div>
+
+        <p class="italic">All graphs share the same nodes and the same 500-keypoint budget per frame. IBVS edges need at least 9 matches and an estimated distance below the 60th percentile of the scene; Umeyama edges need at least 9 matches; Epipolar edges are kept when #inliers / min(#kps<sub>i</sub>, #kps<sub>j</sub>) &ge; 0.05. The graph is bidirectional: the reverse edge is obtained by inverting the forward one.</p>
+      </section>
+
+      <section class="section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+
+        <h3>Edge-Level Accuracy</h3>
+        <div class="table-responsive">
+          <table class="results-table">
+            <caption class="sr-only">Edge-level error in metres of the relative pose of each edge, against GPS</caption>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Time / pair</th>
+                <th scope="col">Edge type</th>
+                <th scope="col">Campus-1</th>
+                <th scope="col">Campus-2</th>
+                <th scope="col">Resort-1</th>
+                <th scope="col">Resort-2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">Umeyama</td>
+                <td rowspan="2">60 ms</td>
+                <td>In-path</td>
+                <td>5.76</td>
+                <td>12.51</td>
+                <td>3.31</td>
+                <td>11.41</td>
+              </tr>
+              <tr>
+                <td>Cross-path</td>
+                <td>11.74</td>
+                <td>15.08</td>
+                <td>4.54</td>
+                <td>18.96</td>
+              </tr>
+              <tr class="highlight-row">
+                <td rowspan="2"><strong>IBVS (ours)</strong></td>
+                <td rowspan="2">60 ms</td>
+                <td>In-path</td>
+                <td><span class="second-best">1.13</span></td>
+                <td><span class="second-best">1.34</span></td>
+                <td><span class="second-best">0.78</span></td>
+                <td><span class="second-best">1.74</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Cross-path</td>
+                <td><span class="second-best">3.03</span></td>
+                <td><span class="second-best">3.58</span></td>
+                <td><span class="second-best">1.31</span></td>
+                <td><span class="second-best">2.59</span></td>
+              </tr>
+              <tr>
+                <td rowspan="2">RoMa</td>
+                <td rowspan="2">600 ms<span class="cell-note">GPU (3 min on CPU)</span></td>
+                <td>In-path</td>
+                <td><strong>0.59</strong></td>
+                <td><strong>0.71</strong></td>
+                <td><strong>0.48</strong></td>
+                <td><strong>1.36</strong></td>
+              </tr>
+              <tr>
+                <td>Cross-path</td>
+                <td><strong>2.10</strong></td>
+                <td><strong>2.07</strong></td>
+                <td><strong>1.01</strong></td>
+                <td><strong>2.18</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 2. Edge-level error in metres of the relative pose (R, t) of each edge. In-path edges follow the video (<em>t</em> &rarr; <em>t</em>+<em>k</em>); cross-path edges are the novel links that pass our thresholds and enable shortcuts. Best in bold, second best underlined. IBVS is far more accurate than Umeyama at the same compute time and slightly less accurate than RoMa, which is 10&times; slower on an RTX 4090 and takes minutes per pair on a CPU. RoMa was run only on the Umeyama graph edges.</p>
+
+        <h3>Trajectory-Level Path Length</h3>
+        <div class="table-responsive">
+          <table class="results-table">
+            <caption class="sr-only">Average path length in metres over 10,000 source-target pairs per scene</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Method</th>
+                <th rowspan="2" scope="col">Time / pair</th>
+                <th colspan="4" scope="colgroup">Path length [m] &darr;</th>
+              </tr>
+              <tr>
+                <th scope="col">Campus-1</th>
+                <th scope="col">Campus-2</th>
+                <th scope="col">Resort-1</th>
+                <th scope="col">Resort-2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Epipolar</td>
+                <td>70 ms</td>
+                <td>53.8</td>
+                <td>135.6</td>
+                <td>93.3</td>
+                <td>244.7</td>
+              </tr>
+              <tr>
+                <td>Umeyama</td>
+                <td>60 ms</td>
+                <td>52.7</td>
+                <td>95.3</td>
+                <td>60.4</td>
+                <td>224.9</td>
+              </tr>
+              <tr class="highlight-row">
+                <td><strong>Ours (IBVS)</strong></td>
+                <td>60 ms</td>
+                <td><span class="second-best">47.9</span></td>
+                <td><span class="second-best">88.5</span></td>
+                <td><span class="second-best">58.0</span></td>
+                <td><span class="second-best">207.2</span></td>
+              </tr>
+              <tr>
+                <td>Ours (RoMa)</td>
+                <td>600 ms<span class="cell-note">GPU (3 min on CPU)</span></td>
+                <td><strong>39.7</strong></td>
+                <td><strong>81.2</strong></td>
+                <td><strong>55.1</strong></td>
+                <td><strong>202.8</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 3. Trajectory-level average distances in metres over 10,000 source-target pairs, with a 5 m maximum edge error (GPS-based). Best in bold, second best underlined. Each method plans on its own graph with its own edge weight.</p>
+
+        <h3>Path Optimality</h3>
+        <div class="results-two-column">
+          <figure class="figure-centered">
+            <img src="assets/figures/results/SPL-Path-Optimality.png" alt="SPL at increasing error thresholds for the RoMa, IBVS, Epipolar and Umeyama graphs, with areas under the curve of 0.38, 0.33, 0.27 and 0.20" loading="lazy">
+            <figcaption>SPL@M at increasing error thresholds</figcaption>
+          </figure>
+          <figure class="figure-centered">
+            <img src="assets/figures/results/Qualitative-Trajectories.png" alt="One trajectory planned on the Epipolar, IBVS and RoMa graphs for Campus-1 (110 m, 70 m, 70 m) and Resort-1 (188 m, 78 m, 70 m)" loading="lazy">
+            <figcaption>One trajectory on three graphs (top: Campus-1, bottom: Resort-1)</figcaption>
+          </figure>
+        </div>
+        <p class="table-caption">
+          <strong>Path length optimality.</strong>
+          Left: SPL@M at different error thresholds, normalised by the straight-line GPS path. Over the four scenes the RoMa graph reaches an area under the curve of 0.38 and <strong>the IBVS graph comes second at 0.33</strong>, ahead of Epipolar (0.27) and Umeyama (0.20). At strict thresholds (1 m, 2.5 m) every method scores close to 0, and all curves plateau after about 30 m because the scenes are bounded and paths follow graph edges, not the straight 3D line.
+          Right: the same source and target on the Epipolar, IBVS and RoMa graphs. The IBVS and RoMa graphs contain many more reliable cross-path edges, which gives shorter paths.
+        </p>
+
+        <h3>Planning on a 3D Reconstruction vs. Our Graph</h3>
+        <p>
+          The classical alternative is to reconstruct the scene first and plan inside it. From the same keyframes as our graph we run GLOMAP on NetVLAD retrieval pairs matched with SuperPoint and SuperGlue, bring the model to metres with a Sim(3) fitted on GPS, and build a dense mesh with COLMAP multi-view stereo and screened Poisson reconstruction.
+          RRT-Connect and PRM plan in the sparse point cloud for a drone modelled as a 0.24 m sphere (a DJI Mini 4 Pro) with a 0.1 m safety margin. Every path, ours included, is then judged against the mesh.
+        </p>
+        <div class="table-responsive">
+          <table class="results-table">
+            <caption class="sr-only">Planning on a 3D reconstruction versus our graph: success rate and path length per scene</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Scene</th>
+                <th rowspan="2" scope="col">Correct reconstruction?</th>
+                <th colspan="3" scope="colgroup">Success&dagger; [%] &uarr;</th>
+                <th colspan="3" scope="colgroup">Distance [m] &darr;</th>
+              </tr>
+              <tr>
+                <th scope="col">RRT</th>
+                <th scope="col">PRM</th>
+                <th scope="col">Ours</th>
+                <th scope="col">RRT</th>
+                <th scope="col">PRM</th>
+                <th scope="col">Ours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Campus-1</td>
+                <td>No (14.7%)</td>
+                <td>65</td>
+                <td><strong>67</strong></td>
+                <td>64</td>
+                <td><strong>28.7</strong></td>
+                <td>31.4</td>
+                <td>47.9</td>
+              </tr>
+              <tr>
+                <td>Campus-2</td>
+                <td>No (5.9%)</td>
+                <td>34</td>
+                <td>34</td>
+                <td><strong>67</strong></td>
+                <td><strong>56.7</strong></td>
+                <td>61.8</td>
+                <td>88.5</td>
+              </tr>
+              <tr>
+                <td>Resort-1</td>
+                <td>No (26.3%)</td>
+                <td>52</td>
+                <td>38</td>
+                <td><strong>82</strong></td>
+                <td>32.6</td>
+                <td><strong>31.1</strong></td>
+                <td>58.0</td>
+              </tr>
+              <tr>
+                <td>Resort-2</td>
+                <td>No (14.5%)</td>
+                <td>25</td>
+                <td>25</td>
+                <td><strong>60</strong></td>
+                <td><strong>65.8</strong></td>
+                <td>73.5</td>
+                <td>207.2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 4. Planning on a 3D reconstruction vs. our graph, over the 10,000 (source, target) pairs of Table 3. Correct reconstruction asks whether the virtual drone (0.24 m radius) can replay every frame of the recorded video without hitting the mesh: a correct mesh should at least be valid where the real drone flew, and none of the four is. Success&dagger; counts a path that is found and never touches or crosses the mesh, over all pairs, ignoring contacts within the drone radius of the recorded flight. Distance is the mean path length over the pairs solved by every method. Every method finds a path for each pair, except PRM on Resort-1 (96%).</p>
+
+        <figure class="figure-centered">
+          <img src="assets/figures/results/Reconstruction-Failures.jpg" alt="Two 3D reconstruction failures on the flown path: the real image, the first-person render of the reconstructed mesh from the same pose, and a third-person view showing the drone colliding with a mesh artifact" loading="lazy">
+          <figcaption>3D reconstruction failures on the flown path. Left: the real image. Middle: the first-person render of the reconstructed model from the same camera pose. Right: a third-person view. The recorded flight should collide with nothing, but the model adds artifacts on it.</figcaption>
+        </figure>
+        <p>
+          Our paths are longer, as expected: the planners cut straight through the reconstructed space, while we follow nodes that map to real frames, with cross-path edges as the only source of uncertainty.
+          But the planners are limited by the quality of the model. After alignment it still sits 0.93 to 2.45 m RMSE away from GPS, four to ten times the drone radius, and replaying the recorded flight inside it reveals artifacts on a path the drone really flew.
+          <strong>Our graph has the highest success rate on three of the four scenes and is within three points of the best planner on Campus-1.</strong>
+        </p>
+        <p>
+          Building the map online does not help either. MASt3R-SLAM, a dense monocular SLAM, runs out of GPU memory during global optimisation after 14 to 51% of the frames on every flight (one RTX 4090, 24 GB). After alignment its camera positions are 16 to 39 m off the GPS, and only 31 to 82% of the positions the drone flew through are free in its own map.
+        </p>
+
+        <h3>Construction Time</h3>
+        <div class="table-responsive">
+          <table class="inference-table">
+            <caption class="sr-only">Construction time in minutes per scene for the graph and for the 3D reconstruction</caption>
+            <thead>
+              <tr>
+                <th scope="col">Scene</th>
+                <th scope="col">Graph<span class="cell-note">O(n&sup2; &middot; kp&sup2;)</span></th>
+                <th scope="col">Graph (fast)<span class="cell-note">O(n&sup2; + n&prime;&sup2; &middot; kp&sup2;)</span></th>
+                <th scope="col">Point cloud<span class="cell-note">O(n &middot; kp&sup2; + n&sup3;)</span></th>
+                <th scope="col">Mesh from point cloud<span class="cell-note">O(n &middot; HW)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Campus-1</td>
+                <td>49</td>
+                <td>11</td>
+                <td>11</td>
+                <td>48</td>
+              </tr>
+              <tr>
+                <td>Campus-2</td>
+                <td>62</td>
+                <td>13</td>
+                <td>12</td>
+                <td>54</td>
+              </tr>
+              <tr>
+                <td>Resort-1</td>
+                <td>75</td>
+                <td>9</td>
+                <td>14</td>
+                <td>63</td>
+              </tr>
+              <tr>
+                <td>Resort-2</td>
+                <td>15</td>
+                <td>5</td>
+                <td>6</td>
+                <td>29</td>
+              </tr>
+              <tr class="mean-row">
+                <td>Average</td>
+                <td>50.4</td>
+                <td>9.6</td>
+                <td>10.8</td>
+                <td>48.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 5. Construction time in minutes per scene. Graph: connecting every pair of nodes, on a CPU with 50 threads. Graph (fast): the same with DINOv2 image embeddings skipping the pairs below a cosine similarity of 0.8. Point cloud: the sparse GLOMAP reconstruction on an NVIDIA RTX 4090. Mesh: COLMAP, built on top of the point cloud to judge and visualise paths. With the pre-filter, building our graph takes about as long as the point cloud alone, while staying quadratic, not cubic.</p>
+
+        <h3>Online Inference</h3>
+        <p>To register views the graph has never seen, we take two flights recorded on a different day in the same places: Campus-3, which overlaps Campus-1, and Resort-3, which overlaps Resort-1. We sample 100 frames uniformly from each and register them against our best graphs.</p>
+        <div class="table-responsive">
+          <table class="results-table">
+            <caption class="sr-only">Online inference: found match rate and registration error for SIFT and DINOv2 at several thresholds</caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Method</th>
+                <th rowspan="2" scope="col">Threshold</th>
+                <th colspan="2" scope="colgroup">Campus-3</th>
+                <th colspan="2" scope="colgroup">Resort-3</th>
+              </tr>
+              <tr>
+                <th scope="col">FMR [%]</th>
+                <th scope="col">Error [m]</th>
+                <th scope="col">FMR [%]</th>
+                <th scope="col">Error [m]</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2">SIFT<span class="cell-note">O(n &middot; kp&sup2;)</span></td>
+                <td>(100, 0.75)</td>
+                <td>11</td>
+                <td>1.8</td>
+                <td>20</td>
+                <td>3.1</td>
+              </tr>
+              <tr>
+                <td>(200, 0.85)</td>
+                <td>68</td>
+                <td>7.5</td>
+                <td>28</td>
+                <td>3.8</td>
+              </tr>
+              <tr>
+                <td rowspan="3">DINOv2<span class="cell-note">O(n &middot; d)</span></td>
+                <td>0.95</td>
+                <td>11</td>
+                <td>1.7</td>
+                <td>10</td>
+                <td>3.4</td>
+              </tr>
+              <tr>
+                <td>0.9</td>
+                <td>73</td>
+                <td>5.9</td>
+                <td>24</td>
+                <td>5.3</td>
+              </tr>
+              <tr>
+                <td>0.75</td>
+                <td>100</td>
+                <td>6.6</td>
+                <td>95</td>
+                <td>43.7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Table 6. Online inference. SIFT threshold: (max descriptor distance, Lowe ratio); DINOv2 threshold: cosine similarity. FMR (found match rate) is the percentage of frames registered to at least one graph node. Error is the mean horizontal distance from a registered frame's GPS position to its most similar graph node. Strict matchers register few frames but keep the error near 3 m or below; loose ones register almost everything, false positives included. Most of Resort-3 lies outside the area covered by Resort-1's graph, which explains the 43.7 m error at the loosest threshold.</p>
+
+        <figure class="figure-centered">
+          <img src="assets/figures/results/Online-Inference-Examples.jpg" alt="Three online inference examples, each showing a query frame from a new flight above its top-1 matched graph node" loading="lazy">
+          <figcaption>Online inference examples. Top: the query frame. Bottom: its top-1 matched node. Left: only the loosened SIFT parameters register the image. Middle: loose SIFT registers it more than 5 m away, while DINOv2 (0.9) finds a closer node. Right: only DINOv2 (0.9) registers the image.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="ablation-heading">
+        <h2 id="ablation-heading">Ablation Studies</h2>
+
+        <h3>Image-Embedding Pre-Filter: Speed vs. Path Length</h3>
+        <figure class="figure-centered figure-full-width">
+          <img src="assets/figures/ablations/Embedding-Prefilter-Ablation.png" alt="Three plots against the DINOv2 cosine similarity threshold: relative path length increase, total matching time, and percentage of node pairs still matched" loading="lazy">
+          <figcaption>A DINOv2 cosine-similarity pre-filter skips the keypoint matching of pairs that do not look alike. Left: path length increase over the full quadratic baseline. Middle: total graph construction time. Right: share of candidate pairs that still run the full matching. At a threshold of 0.8, construction time drops by about 80% (50.4 &rarr; 9.6 min) for roughly 5% longer paths.</figcaption>
+        </figure>
+
+        <h3>Frame Sparsity and Distance Threshold</h3>
+        <div class="reference-comparison">
+          <figure class="reference-item">
+            <img src="assets/figures/ablations/Frame-Sparsity-Ablation.png" alt="Path length and matching time as a function of k, the largest frame gap between consecutive nodes" loading="lazy">
+            <figcaption>Sparsity: largest frame gap <em>k</em> between nodes</figcaption>
+          </figure>
+          <figure class="reference-item">
+            <img src="assets/figures/ablations/Depth-Threshold-Ablation.png" alt="Path length and SPL area under the curve as a function of the percentile used to cap the depth-based edge distance" loading="lazy">
+            <figcaption>Distance cap: percentile above which an edge is dropped</figcaption>
+          </figure>
+        </div>
+        <p class="table-caption">Left: <em>k</em> is the maximum number of frames skipped between two nodes, not a fixed step, since it is halved until an edge can be formed. Any starting value between 30 (1 second) and 60 (2 seconds) is acceptable; the dots mark the values we chose before any evaluation. Right: edges whose depth-based distance exceeds a percentile of the scene are dropped. Low thresholds remove the long cross-path edges and lengthen paths (+38% at p10). High thresholds barely shorten them (&minus;2% at p100) but admit long edges with large errors, and the SPL area under the curve falls from 0.33 at our default p60 to 0.29.</p>
+
+        <h3>Image-Based Edge Weights vs. GPS Distance</h3>
+        <figure class="figure-centered figure-full-width">
+          <img src="assets/figures/ablations/Edge-Weights-vs-GPS.png" alt="Scatter plots of the IBVS, Umeyama and Epipolar edge weights against the GPS distance of each edge, with correlations of 0.36, 0.22 and 0.34" loading="lazy">
+          <figcaption>Each edge weight against the true GPS distance of the edge, for edges between about 0 and 15 m across all scenes. The IBVS weight &Vert;v&Vert; correlates best with the real distance, which makes it a sound proxy for planning. The Epipolar weight is a ratio of keypoint counts, hence its horizontal bands.</figcaption>
+        </figure>
+        <figure class="figure-centered figure-full-width">
+          <img src="assets/figures/ablations/Epipolar-Ambiguity.jpg" alt="Two image pairs where the epipolar weight contradicts the real distance: a pair 0.38 m apart with weight 50 and a pair 7.2 m apart with weight 9.8" loading="lazy">
+          <figcaption>Where appearance alone fails. Left: two views 38 cm apart get an epipolar weight of 50 because few keypoints match. Right: two views 7.2 m apart get a weight of 9.8. Our depth-based estimates of 1.4 m and 3.08 m are closer to the truth in both cases.</figcaption>
+        </figure>
+
+        <h3>Limitations</h3>
+        <p>Cross-path edges are checked for visual overlap but not for free space, and they cause all of our crashes away from the flown route. Connecting the graph is quadratic in the number of nodes, a cost the embedding pre-filter cuts by 80% for 5% longer paths. Registering frames from a new flight needs a matcher and a threshold chosen per scene. Learned matchers and video-consistent depth models can be swapped in without changing the method.</p>
+      </section>
+
+
+      <section class="section" aria-labelledby="qualitative-heading">
+        <h2 id="qualitative-heading">Qualitative Results</h2>
+        <p>Each planned trajectory can be replayed hop by hop: the frame of the current node, the keypoint matches to the next one, the IBVS velocities stored on the edge and its error against GPS.</p>
+
+        <h3>Hop-by-Hop Trajectories</h3>
+        <div class="video-grid">
+          <figure class="video-item">
+            <video autoplay loop muted playsinline controls aria-label="Hop-by-hop trajectory in a resort scene, from frame 13229 to frame 4194">
+              <source src="assets/videos/Trajectory-Resort.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Resort scene, frame 13229 &rarr; 4194</figcaption>
+          </figure>
+          <figure class="video-item">
+            <video autoplay loop muted playsinline controls aria-label="Hop-by-hop trajectory in a campus scene, from frame 12753 to frame 2667">
+              <source src="assets/videos/Trajectory-Campus.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Campus scene, frame 12753 &rarr; 2667</figcaption>
+          </figure>
+        </div>
+        <p class="table-caption">Each clip opens with the source and target views and the route found on three graphs, then follows the IBVS path edge by edge. In the resort scene the IBVS graph needs 33 hops and 45 m, against 42 hops and 59 m for Umeyama and 35 hops and 66 m for Epipolar. In the campus scene it needs 28 hops and 37 m, against 40 hops and 122 m for Umeyama and 53 hops and 109 m for Epipolar.</p>
+
+        <h3>Where the 3D Reconstruction Fails</h3>
+        <figure class="video-item video-item-wide">
+          <video autoplay loop muted playsinline controls aria-label="Three moments of the recorded flights shown as the real frame, the first-person render of the reconstructed mesh, and a third-person view of the drone inside the mesh">
+            <source src="assets/videos/Reconstruction-vs-Reality.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <figcaption>Left: the real frame. Middle: the reconstructed mesh rendered from the same pose. Right: a third-person view with the recorded flight in yellow.</figcaption>
+        </figure>
+        <p class="table-caption">The drone physically flew along the yellow line, so nothing should be in its way. The reconstructed mesh nevertheless places geometry on the path, and the 0.24 m drone sphere turns red where the model reports a collision. Planners that trust this model inherit the same errors.</p>
+      </section>
+
+      <section class="section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <div id="contact">
+            <p>For questions and collaboration inquiries, please contact the authors through the <a href="https://github.com/SpaceTime-Vision-Robotics-Laboratory/navigate-on-the-fly" target="_blank" rel="noopener noreferrer">GitHub repository</a> or academic channels.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ack-heading">
+        <h2 id="ack-heading">Acknowledgements</h2>
+        <div class="ack-container">
+            <p class="table-caption">
+              This work is supported in part by projects "Romanian Hub for Artificial Intelligence - HRIA", Smart Growth, Digitization and Financial Instruments Program, 2021-2027 (MySMIS No. 334906) and "European Lighthouse of AI for Sustainability - ELIAS", Horizon Europe program (Grant No. 101120237).
+            </p>
+        </div>
+      </section>
+
+<!-- TODO: Update when publishe -->
+      <section class="section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">Citation - Waiting for publication</h2>
+        <div class="citation-container citation">
+          <button id="copy-citation-button" class="copy-button" type="button" aria-label="Copy citation to clipboard">
+            <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <pre aria-label="BibTeX citation"><code class="language-bibtex" id="language-bibtex" lang="language-bibtex">@article{pirvu2026navigateonthefly,
+    title   = {Navigate on the Fly: Efficient Graph-Based Visual Navigation in Complex Scenes from Monocular Video Without a Map},
+    author  = {Pîrvu, Mihai Cristian and Mocanu, Sebastian and Leordeanu, Marius},
+    journal = {arXiv preprint},
+    year    = {2026}
+}</code></pre>
+        </div>
+    </section>
+</main>
+
+    <footer>
+        <p>
+          &copy; 2026 
+          Mihai Cristian Pîrvu, 
+          <a href="https://sebastianmocanu.com/" target="_blank" rel="noopener">Sebastian Mocanu </a>and 
+          <a href="https://sites.google.com/site/mariusleordeanu/" target="_blank" rel="noopener">Marius Leordeanu</a>
+        </p>
+        <p>Source code for this project page is at <a href="https://github.com/SpaceTime-Vision-Robotics-Laboratory/navigate-on-the-fly" target="_blank" rel="noopener noreferrer">Space Time Vision and Robotics Laboratory Github Pages</a>.</p>
+    </footer>
+
+    <button id="scroll-top-button" title="Go to top" aria-label="Scroll to top">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+
+    <div id="image-lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Enlarged view">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <nav id="side-nav" class="side-nav" aria-label="Section navigation">
+      <ul>
+        <li><a href="#overview-heading" data-section="overview-heading" aria-label="Video"><span class="tooltip">Video</span></a></li>
+        <li><a href="#motivation-heading" data-section="motivation-heading" aria-label="Motivation"><span class="tooltip">Motivation</span></a></li>
+        <li><a href="#scenes-heading" data-section="scenes-heading" aria-label="Scenes"><span class="tooltip">Scenes</span></a></li>
+        <li><a href="#approach-heading" data-section="approach-heading" aria-label="Approach"><span class="tooltip">Approach</span></a></li>
+        <li><a href="#results-heading" data-section="results-heading" aria-label="Results"><span class="tooltip">Results</span></a></li>
+        <li><a href="#ablation-heading" data-section="ablation-heading" aria-label="Ablations"><span class="tooltip">Ablations</span></a></li>
+        <li><a href="#qualitative-heading" data-section="qualitative-heading" aria-label="Qualitative"><span class="tooltip">Qualitative</span></a></li>
+        <li><a href="#contact-heading" data-section="contact-heading" aria-label="Contact"><span class="tooltip">Contact &amp; Citation</span></a></li>
+      </ul>
+    </nav>
+
+    <script src="app.js" type="text/javascript"></script>
+</body>
+</html>
